@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="A little birthday magic, made just for you.">
+  <title>Happy Birthday, Neizeii! ✨</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #342741;
+      --muted: #786b7e;
+      --pink: #f27b91;
+      --purple: #7860a8;
+      --cream: #fff8f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(255, 216, 205, .6), transparent 34rem),
+        radial-gradient(ellipse at 91% 41%, rgba(223, 215, 246, .6), transparent 34rem),
+        var(--cream);
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      width: min(1120px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 26px 36px 36px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .79rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-mark { color: var(--pink); font-size: 1.15rem; }
+    .edition { font-size: .72rem; }
+
+    .hero {
+      display: grid;
+      min-height: min(760px, calc(100svh - 66px));
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 30px;
+      padding: 28px 3.5%;
+    }
+
+    .copy { position: relative; z-index: 1; padding: 18px 0 42px; }
+
+    .eyebrow-row { display: flex; align-items: center; gap: 8px; margin: 0 0 22px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      color: var(--purple);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    .photo-egg {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid rgba(120, 96, 168, .18);
+      border-radius: 50%;
+      color: var(--purple);
+      background: rgba(255,255,255,.66);
+      cursor: pointer;
+      font-size: .95rem;
+      line-height: 1;
+      place-items: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .photo-egg:hover { transform: rotate(-12deg) scale(1.12); box-shadow: 0 4px 12px rgba(120, 96, 168, .16); }
+    .photo-egg:focus-visible { outline: 3px solid #d5a5ee; outline-offset: 3px; }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.7rem, 8.5vw, 7rem);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: .96;
+    }
+
+    h1 span { color: var(--pink); font-style: italic; }
+
+    .intro {
+      max-width: 435px;
+      margin: 26px 0 29px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
+      line-height: 1.8;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; }
+
+    .wish-button {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--ink);
+      box-shadow: 0 9px 22px rgba(52, 39, 65, .16);
+      cursor: pointer;
+      font-size: .94rem;
+      font-weight: 650;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .wish-button:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(52, 39, 65, .22); }
+    .wish-button:focus-visible, .close-button:focus-visible { outline: 3px solid #d5a5ee; outline-offset: 4px; }
+
+    .small-note { color: var(--muted); font-size: .82rem; }
+
+    .art {
+      position: relative;
+      display: grid;
+      min-height: 490px;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: min(39vw, 420px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(120, 96, 168, .17);
+      border-radius: 50%;
+    }
+
+    .orbit::before, .orbit::after {
+      position: absolute;
+      border: 1px solid rgba(120, 96, 168, .14);
+      border-radius: 50%;
+      content: "";
+      inset: 20px;
+    }
+
+    .orbit::after { inset: 43px; }
+
+    .cake {
+      position: relative;
+      display: grid;
+      width: min(64vw, 340px);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 30%, #fffdfb 0, #fff4eb 47%, #f9e3e3 100%);
+      box-shadow: 0 26px 65px rgba(116, 77, 116, .14), inset 0 0 0 1px rgba(255,255,255,.9);
+      animation: float 5s ease-in-out infinite;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cake:focus-visible { outline: 3px solid #d5a5ee; outline-offset: 6px; }
+    .cake.celebrating { animation: cake-pop .65s ease; }
+
+    .cake::before {
+      position: absolute;
+      width: 71%;
+      height: 71%;
+      border: 1px dashed rgba(215, 137, 151, .35);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .cake-emoji {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(7rem, 17vw, 11rem);
+      filter: drop-shadow(0 13px 10px rgba(78, 42, 60, .12));
+      transform: translateY(-4px);
+      user-select: none;
+    }
+
+    .cake-prompt {
+      position: absolute;
+      top: 2%;
+      width: 100%;
+      color: var(--muted);
+      font-size: .79rem;
+      text-align: center;
+    }
+
+    .cake-status {
+      position: absolute;
+      bottom: 1%;
+      width: 100%;
+      color: var(--purple);
+      font-size: .84rem;
+      font-weight: 650;
+      text-align: center;
+    }
+
+    .sparkle { position: absolute; color: var(--pink); animation: twinkle 2.8s ease-in-out infinite; }
+    .sparkle.one { top: 16%; left: 15%; font-size: 1.4rem; }
+    .sparkle.two { top: 22%; right: 12%; color: #b19bd8; font-size: 2rem; animation-delay: .6s; }
+    .sparkle.three { right: 11%; bottom: 17%; font-size: 1.25rem; animation-delay: 1.1s; }
+    .sparkle.four { bottom: 16%; left: 13%; color: #e7ae65; font-size: 1.8rem; animation-delay: .3s; }
+
+    .verse-trigger {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .verse-trigger:hover { animation-play-state: paused; transform: scale(1.25); }
+    .verse-trigger:focus-visible { border-radius: 50%; outline: 2px solid var(--purple); outline-offset: 1px; }
+
+    .wish-tag {
+      position: absolute;
+      right: 1%;
+      bottom: 13%;
+      padding: 12px 17px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 14px;
+      color: var(--ink);
+      background: rgba(255,255,255,.74);
+      box-shadow: 0 8px 24px rgba(73, 52, 75, .08);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .98rem;
+      transform: rotate(4deg);
+    }
+
+    .wish-tag span { color: var(--pink); }
+
+    .footer {
+      display: flex;
+      justify-content: center;
+      padding: 5px 0 12px;
+      color: #928597;
+      font-size: .78rem;
+      letter-spacing: .04em;
+    }
+
+    .verse-note {
+      position: fixed;
+      z-index: 9;
+      right: 20px;
+      bottom: 20px;
+      width: min(390px, calc(100vw - 40px));
+      padding: 20px 48px 19px 21px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 17px;
+      background: #fffaf7;
+      box-shadow: 0 14px 40px rgba(52, 39, 65, .18);
+    }
+
+    .verse-note[hidden] { display: none; }
+    .verse-note blockquote { margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; line-height: 1.55; }
+    .verse-note cite { display: block; margin-top: 9px; color: var(--purple); font-size: .78rem; font-style: normal; font-weight: 700; }
+
+    .verse-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: var(--muted);
+      background: #f5ecea;
+      cursor: pointer;
+      font-size: 1.2rem;
+      place-items: center;
+    }
+
+    .verse-close:focus-visible { outline: 3px solid #d5a5ee; outline-offset: 3px; }
+
+    .overlay {
+      position: fixed;
+      z-index: 5;
+      display: grid;
+      padding: 20px;
+      background: rgba(38, 27, 46, .43);
+      backdrop-filter: blur(7px);
+      inset: 0;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+
+    .overlay.open { opacity: 1; pointer-events: auto; }
+
+    .message-card {
+      position: relative;
+      width: min(440px, 100%);
+      padding: 42px 35px 36px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 25px;
+      background: #fffaf7;
+      box-shadow: 0 25px 80px rgba(30, 18, 38, .25);
+      text-align: center;
+      transform: translateY(14px) scale(.98);
+      transition: transform .25s ease;
+    }
+
+    .overlay.open .message-card { transform: translateY(0) scale(1); }
+    .card-cake { margin: 0 0 12px; font-size: 3.1rem; }
+
+    .photo-card { width: min(430px, 100%); padding: 18px 18px 22px; }
+    .photo-card img { display: block; width: 100%; max-height: 58vh; border-radius: 15px; object-fit: cover; object-position: center 38%; }
+    .photo-card h2 { margin: 18px 0 8px; font-size: 2rem; }
+    .photo-card p { margin: 0; color: var(--muted); line-height: 1.65; }
+
+    .message-card h2 {
+      margin: 0 0 15px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+
+    .message-card p { margin: 0; color: var(--muted); line-height: 1.8; }
+
+    .signoff { display: block; margin-top: 21px; color: var(--pink); font-family: Georgia, serif; font-size: 1.15rem; font-style: italic; }
+
+    .close-button {
+      position: absolute;
+      top: 13px;
+      right: 14px;
+      display: grid;
+      width: 37px;
+      height: 37px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--muted);
+      background: #f5ecea;
+      cursor: pointer;
+      font-size: 1.3rem;
+      place-items: center;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 8;
+      top: -15px;
+      width: 9px;
+      height: 13px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: fall var(--duration) linear forwards;
+    }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes cake-pop { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.09) rotate(-4deg); } 70% { transform: scale(1.04) rotate(4deg); } }
+    @keyframes twinkle { 0%, 100% { opacity: .48; transform: scale(.88) rotate(0); } 50% { opacity: 1; transform: scale(1.12) rotate(16deg); } }
+    @keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)); opacity: .85; } }
+
+    @media (max-width: 720px) {
+      .page { padding: 20px 22px 18px; }
+      .edition { font-size: .62rem; }
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 52px 2% 13px;
+      }
+      .copy { padding: 0; }
+      h1 { font-size: clamp(4.1rem, 15vw, 6.2rem); }
+      .intro { margin: 20px 0 23px; }
+      .art { min-height: 370px; margin-top: 7px; }
+      .orbit { width: min(76vw, 340px); }
+      .cake { width: min(65vw, 285px); }
+      .cake-emoji { font-size: clamp(7rem, 27vw, 9.5rem); }
+      .wish-tag { right: 5%; bottom: 9%; }
+      .footer { padding-top: 12px; }
+    }
+
+    @media (max-width: 390px) {
+      .page { padding-right: 17px; padding-left: 17px; }
+      .topbar { font-size: .68rem; }
+      .edition { font-size: .55rem; }
+      .hero { padding-top: 40px; }
+      .small-note { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> A day to celebrate</div>
+      <div class="edition">The birthday edition · <span id="year"></span></div>
+    </header>
+
+    <section class="hero" aria-labelledby="birthday-title">
+      <div class="copy">
+        <div class="eyebrow-row">
+          <p class="eyebrow">Today is all about you</p>
+          <button class="photo-egg" id="photo-egg" type="button" aria-label="Open a birthday photo surprise" title="A little birthday surprise">🥚</button>
+        </div>
+        <h1 id="birthday-title">Happy<br>Birthday,<br><span>Neizeii</span>!</h1>
+        <p class="intro">Here’s to another trip around the sun filled with belly laughs, little adventures, big dreams, and all the cake your heart desires.</p>
+        <div class="actions">
+          <button class="wish-button" id="surprise-button" type="button">
+            Open your little surprise <span aria-hidden="true">↗</span>
+          </button>
+          <span class="small-note">Made with a whole lot of love</span>
+        </div>
+      </div>
+
+      <div class="art" aria-label="A birthday cake surrounded by sparkles">
+        <div class="orbit" aria-hidden="true"></div>
+        <span class="cake-prompt" id="cake-prompt">Tap the cake to make a wish</span>
+        <button class="sparkle verse-trigger one" type="button" data-verse="Delight thyself also in the LORD; and he shall give thee the desires of thine heart." data-reference="Psalm 37:4 · KJV" aria-label="Open a hidden Bible verse, Psalm 37:4" title="A little hidden blessing">✦</button>
+        <button class="sparkle verse-trigger two" type="button" data-verse="The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy." data-reference="Zephaniah 3:17 · KJV" aria-label="Open a hidden Bible verse, Zephaniah 3:17" title="A little hidden blessing">✧</button>
+        <button class="sparkle verse-trigger three" type="button" data-verse="This is the day which the LORD hath made; we will rejoice and be glad in it." data-reference="Psalm 118:24 · KJV" aria-label="Open a hidden Bible verse, Psalm 118:24" title="A little hidden blessing">✦</button>
+        <button class="sparkle verse-trigger four" type="button" data-verse="Commit thy works unto the LORD, and thy thoughts shall be established." data-reference="Proverbs 16:3 · KJV" aria-label="Open a hidden Bible verse, Proverbs 16:3" title="A little hidden blessing">✧</button>
+        <button class="cake" id="cake-button" type="button" aria-label="Tap the cake to blow out the candles" aria-describedby="cake-prompt cake-status">
+          <span class="cake-emoji" id="cake-emoji" aria-hidden="true">🎂</span>
+        </button>
+        <div class="wish-tag">Make a wish <span>♡</span></div>
+        <span class="cake-status" id="cake-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <footer class="footer">Save a slice of happiness for later ✨</footer>
+  </main>
+
+  <div class="overlay" id="surprise" aria-hidden="true">
+    <section class="message-card" role="dialog" aria-modal="true" aria-labelledby="surprise-title" aria-describedby="surprise-message">
+      <button class="close-button" id="close-button" type="button" aria-label="Close birthday message">×</button>
+      <div class="card-cake" aria-hidden="true">🎁</div>
+      <h2 id="surprise-title">A little wish for you</h2>
+      <p id="surprise-message">May this next chapter bring you the kind of joy that sneaks up on an ordinary Tuesday, people who feel like sunshine, and a hundred tiny reasons to celebrate.</p>
+      <span class="signoff">You deserve all the good things. ♡</span>
+    </section>
+  </div>
+
+  <div class="overlay" id="photo-surprise" aria-hidden="true">
+    <section class="message-card photo-card" role="dialog" aria-modal="true" aria-labelledby="photo-title" aria-describedby="photo-message">
+      <button class="close-button" id="photo-close" type="button" aria-label="Close photo surprise">×</button>
+      <img src="assets/neizeii-birthday.jpeg" alt="A birthday photo for Neizeii">
+      <h2 id="photo-title">Happy Birthday, Neizeii!</h2>
+      <p id="photo-message">Wishing you a day full of love, laughter, and all the happiness you deserve. ♡</p>
+    </section>
+  </div>
+
+  <aside class="verse-note" id="verse-note" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <button class="verse-close" id="verse-close" type="button" aria-label="Close Bible verse">×</button>
+    <blockquote id="verse-text"></blockquote>
+    <cite id="verse-reference"></cite>
+  </aside>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const overlay = document.getElementById("surprise");
+    const closeButton = document.getElementById("close-button");
+    const photoOverlay = document.getElementById("photo-surprise");
+    const photoEgg = document.getElementById("photo-egg");
+    const photoClose = document.getElementById("photo-close");
+    const cakeButton = document.getElementById("cake-button");
+    const cakeEmoji = document.getElementById("cake-emoji");
+    const cakePrompt = document.getElementById("cake-prompt");
+    const cakeStatus = document.getElementById("cake-status");
+    const verseNote = document.getElementById("verse-note");
+    const verseText = document.getElementById("verse-text");
+    const verseReference = document.getElementById("verse-reference");
+    const verseClose = document.getElementById("verse-close");
+    let previousFocus;
+    let previousPhotoFocus;
+    let activeVerseTrigger;
+
+    function launchConfetti(count) {
+      const colors = ["#f27b91", "#f4c66b", "#9d83c7", "#87c9b0", "#f6a66f"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.setAttribute("aria-hidden", "true");
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty("--duration", 2.2 + Math.random() * 2.3 + "s");
+        piece.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+        piece.style.setProperty("--spin", (Math.random() * 720 - 360) + "deg");
+        document.body.appendChild(piece);
+        window.setTimeout(function () { piece.remove(); }, 4700);
+      }
+    }
+
+    function closeSurprise() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      if (previousFocus) previousFocus.focus();
+    }
+
+    function closePhotoSurprise() {
+      photoOverlay.classList.remove("open");
+      photoOverlay.setAttribute("aria-hidden", "true");
+      if (previousPhotoFocus) previousPhotoFocus.focus();
+    }
+
+    photoEgg.addEventListener("click", function () {
+      previousPhotoFocus = this;
+      photoOverlay.classList.add("open");
+      photoOverlay.setAttribute("aria-hidden", "false");
+      photoClose.focus();
+    });
+
+    photoClose.addEventListener("click", closePhotoSurprise);
+    photoOverlay.addEventListener("click", function (event) {
+      if (event.target === photoOverlay) closePhotoSurprise();
+    });
+
+    cakeButton.addEventListener("click", function () {
+      const candlesAreOut = cakeButton.dataset.candlesOut !== "true";
+      cakeButton.dataset.candlesOut = String(candlesAreOut);
+      cakeEmoji.textContent = candlesAreOut ? "🍰" : "🎂";
+      cakeButton.setAttribute(
+        "aria-label",
+        candlesAreOut ? "Candles are out. Tap to relight them" : "Tap the cake to blow out the candles"
+      );
+      cakePrompt.textContent = candlesAreOut ? "Tap again to relight the candles" : "Tap the cake to make a wish";
+      cakeStatus.textContent = candlesAreOut ? "Candles out — your wish is on its way! ✨" : "";
+      cakeButton.classList.remove("celebrating");
+      void cakeButton.offsetWidth;
+      cakeButton.classList.add("celebrating");
+      window.setTimeout(function () { cakeButton.classList.remove("celebrating"); }, 700);
+      if (candlesAreOut) launchConfetti(40);
+    });
+
+    document.querySelectorAll(".verse-trigger").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        activeVerseTrigger = this;
+        verseText.textContent = this.dataset.verse;
+        verseReference.textContent = this.dataset.reference;
+        verseNote.hidden = false;
+      });
+    });
+
+    function closeVerseNote() {
+      verseNote.hidden = true;
+      if (activeVerseTrigger) activeVerseTrigger.focus();
+    }
+
+    verseClose.addEventListener("click", closeVerseNote);
+
+    document.getElementById("surprise-button").addEventListener("click", function () {
+      previousFocus = this;
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      closeButton.focus();
+      launchConfetti(75);
+    });
+
+    closeButton.addEventListener("click", closeSurprise);
+    overlay.addEventListener("click", function (event) {
+      if (event.target === overlay) closeSurprise();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && overlay.classList.contains("open")) closeSurprise();
+      if (event.key === "Escape" && photoOverlay.classList.contains("open")) closePhotoSurprise();
+      if (event.key === "Escape" && !verseNote.hidden) closeVerseNote();
+    });
+  </script>
+</body>
+</html>
